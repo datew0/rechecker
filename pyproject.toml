@@ -1,0 +1,48 @@
+[project]
+name = "rechecker"
+version = "0.1.0"
+description = "ReChecker: agents-powered tool for SAST results markup"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "arize-phoenix-otel>=0.13.0",
+    "explorer-client",
+    "deepagents>=0.5.0",
+    "httpx>=0.28.1",
+    "langchain>=1.2.18",
+    "langchain-openai>=0.3.0",
+    "langgraph>=0.2.60",
+    "openinference-instrumentation-langchain>=0.1.42",
+    "pydantic-settings>=2.7.1",
+    "typer>=0.16.0",
+]
+
+[project.scripts]
+rechecker = "rechecker.app.cli:main"
+
+[dependency-groups]
+dev = [
+    "arize-phoenix>=14.12.0",
+    "langchain-community>=0.3.0",
+    "openapi-python-client>=0.28.3",
+    "pytest>=8.3.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rechecker"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv.workspace]
+members = [
+    "explorer-client",
+]
+
+[tool.uv.sources]
+explorer-client = { workspace = true, editable = true }

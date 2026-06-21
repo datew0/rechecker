@@ -1,0 +1,30 @@
+rechecker:
+  project: "httpd-2.4.63"
+  explorer_url: "http://127.0.0.1:8000"
+  enable_phoenix_tracing: true
+  graph:
+    agents:
+      coordinator:
+        llm:
+          provider: "openai"
+          model: "deepseek/deepseek-v4-pro"
+          provider_only: "deepseek"
+          extra_body:
+            thinking: { type: "disabled" }
+          temperature: 0.6
+      investigator:
+        llm:
+          provider: "openai"
+          model: "deepseek/deepseek-v4-flash"
+          provider_only: "deepseek"
+          extra_body:
+            thinking: { type: "disabled" }
+          temperature: 0.6
+      critic:
+        llm:
+          provider: "openai"
+          model: "deepseek/deepseek-v4-flash"
+          provider_only: "deepseek"
+          extra_body:
+            thinking: { type: "disabled" }
+          temperature: 0.3
